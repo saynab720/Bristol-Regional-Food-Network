@@ -1,0 +1,68 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 19,
+  "id": "Form_1xcw9bp",
+  "components": [
+    {
+      "label": "Product name",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0nq48n8",
+        "columns": null
+      },
+      "id": "Field_1olp7bw",
+      "key": "productName",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Stock quantity",
+      "type": "number",
+      "layout": {
+        "row": "Row_070sgmt",
+        "columns": null
+      },
+      "id": "Field_1ynw79n",
+      "key": "stockQuantity",
+      "validate": {
+        "required": true,
+        "min": "0"
+      }
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Available from",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_0tr6wjt",
+        "columns": null
+      },
+      "id": "Field_1p67f37",
+      "key": "availableFrome",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Available to",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_02js8w2",
+        "columns": null
+      },
+      "id": "Field_1i1oww6",
+      "key": "availableTo",
+      "validate": {
+        "required": true
+      }
+    }
+  ],
+  "type": "default"
+}
