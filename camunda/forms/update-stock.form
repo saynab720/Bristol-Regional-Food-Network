@@ -1,3 +1,4 @@
+
 {
   "executionPlatform": "Camunda Cloud",
   "executionPlatformVersion": "8.10.0",
@@ -9,14 +10,14 @@
   "id": "Form_1xcw9bp",
   "components": [
     {
-      "label": "Product name",
+      "label": "Product ID",
       "type": "textfield",
       "layout": {
         "row": "Row_0nq48n8",
         "columns": null
       },
       "id": "Field_1olp7bw",
-      "key": "productName",
+      "key": "productId",
       "validate": {
         "required": true
       }
@@ -32,7 +33,7 @@
       "key": "stockQuantity",
       "validate": {
         "required": true,
-        "min": "0"
+        "min": 0
       }
     },
     {
@@ -44,7 +45,7 @@
         "columns": null
       },
       "id": "Field_1p67f37",
-      "key": "availableFrome",
+      "key": "availabilityStartDate",
       "validate": {
         "required": true
       }
@@ -58,7 +59,7 @@
         "columns": null
       },
       "id": "Field_1i1oww6",
-      "key": "availableTo",
+      "key": "availabilityEndDate",
       "validate": {
         "required": true
       }
