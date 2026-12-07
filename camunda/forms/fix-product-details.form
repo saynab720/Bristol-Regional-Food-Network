@@ -1,38 +1,42 @@
 {
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "8e29e09"
+  },
+  "schemaVersion": 19,
+  "id": "fix-product-details",
   "components": [
     {
-      "text": "### Please fix the following\n\n{{validationErrors}}",
+      "text": "### Please fix the following\n\nvalidationErrors",
       "type": "text",
       "layout": {
-        "row": "Row_1rpj51n",
+        "row": "Row_13vvy7m",
         "columns": null
       },
-      "id": "Field_1ql8vwp"
+      "id": "Field_0t3lhv0"
     },
     {
-      "label": "Product name",
-      "type": "textfield",
+      "text": "# Enter product details\nFill in the details of the product you want to list on the marketplace.",
+      "id": "Text_intro",
+      "type": "text",
       "layout": {
-        "row": "Row_12khx05",
-        "columns": null
-      },
-      "id": "Field_0ut4udi",
-      "key": "productName",
-      "validate": {
-        "required": true
+        "row": "Row_0q2jryv"
       }
     },
     {
-      "label": "Description",
-      "type": "textarea",
-      "layout": {
-        "row": "Row_077mkqh",
-        "columns": null
-      },
-      "id": "Field_1q2964s",
-      "key": "description",
+      "label": "Product name",
+      "id": "Field_productName",
+      "type": "textfield",
+      "key": "productName",
       "validate": {
-        "required": true
+        "required": true,
+        "minLength": 2,
+        "maxLength": 120
+      },
+      "layout": {
+        "row": "Row_1rh60ce"
       }
     },
     {
@@ -40,59 +44,79 @@
       "values": [
         {
           "label": "Vegetables",
-          "value": "Vegetables"
+          "value": "vegetables"
         },
         {
-          "label": "Dairy",
-          "value": "Dairy"
+          "label": "Fruit",
+          "value": "fruit"
         },
         {
-          "label": "Bakery",
-          "value": "Bakery"
+          "label": "Dairy & eggs",
+          "value": "dairy"
         },
         {
-          "label": "Preserves",
-          "value": "Preserves"
+          "label": "Meat & fish",
+          "value": "meat"
         },
         {
-          "label": "Seasonal specialities",
-          "value": "Seasonal specialities"
+          "label": "Grains & bakery",
+          "value": "grains"
+        },
+        {
+          "label": "Other",
+          "value": "other"
         }
       ],
+      "id": "Field_category",
       "type": "select",
-      "layout": {
-        "row": "Row_0fpyccs",
-        "columns": null
-      },
-      "id": "Field_0s5xd7j",
       "key": "category",
       "validate": {
         "required": true
+      },
+      "layout": {
+        "row": "Row_0n620hp"
       }
     },
     {
-      "label": "Price (£)",
-      "type": "number",
-      "layout": {
-        "row": "Row_0o9tyw5",
-        "columns": null
-      },
-      "id": "Field_1o98bb1",
-      "key": "price",
+      "label": "Description",
+      "id": "Field_description",
+      "type": "textarea",
+      "key": "description",
       "validate": {
         "required": true,
-        "min": "0.01",
-        "max": "2"
+        "maxLength": 2000
+      },
+      "layout": {
+        "row": "Row_0vauob3"
+      }
+    },
+    {
+      "label": "Price(£)",
+      "id": "Field_price",
+      "type": "number",
+      "key": "price",
+      "decimalDigits": 2,
+      "increment": "0.01",
+      "appearance": {
+        "prefixAdorner": "£"
+      },
+      "validate": {
+        "required": true,
+        "min": 0.01
+      },
+      "layout": {
+        "columns": 4,
+        "row": "Row_15wvcq8"
       }
     },
     {
       "label": "Stock quantity",
       "type": "number",
       "layout": {
-        "row": "Row_0a3kmw0",
+        "row": "Row_1fcnzr0",
         "columns": null
       },
-      "id": "Field_0t1xvd0",
+      "id": "Field_05mt2s3",
       "key": "stockQuantity",
       "validate": {
         "required": true,
@@ -104,10 +128,10 @@
       "dateLabel": "Available from",
       "type": "datetime",
       "layout": {
-        "row": "Row_1pui068",
+        "row": "Row_1whms9n",
         "columns": null
       },
-      "id": "Field_0bpaqag",
+      "id": "Field_1mjma1c",
       "key": "availableFrom",
       "validate": {
         "required": true
@@ -115,13 +139,13 @@
     },
     {
       "subtype": "date",
-      "dateLabel": "Avaible to",
+      "dateLabel": "Available to",
       "type": "datetime",
       "layout": {
-        "row": "Row_0m8e6s8",
+        "row": "Row_115ikn0",
         "columns": null
       },
-      "id": "Field_04qvacu",
+      "id": "Field_1uzbn92",
       "key": "availableTo",
       "validate": {
         "required": true
@@ -131,10 +155,10 @@
       "label": "Farm origin",
       "type": "textfield",
       "layout": {
-        "row": "Row_0v76ax6",
+        "row": "Row_08so37s",
         "columns": null
       },
-      "id": "Field_09lbuw6",
+      "id": "Field_1npjwdh",
       "key": "farmOrigin",
       "validate": {
         "required": true
@@ -145,10 +169,10 @@
       "dateLabel": "Harvest date",
       "type": "datetime",
       "layout": {
-        "row": "Row_0lenqcp",
+        "row": "Row_0ywgpql",
         "columns": null
       },
-      "id": "Field_17dt321",
+      "id": "Field_0g363rb",
       "key": "harvestDate",
       "validate": {
         "required": true
@@ -159,22 +183,18 @@
       "dateLabel": "Best-before date",
       "type": "datetime",
       "layout": {
-        "row": "Row_0gnlofr",
+        "row": "Row_1trznya",
         "columns": null
       },
-      "id": "Field_02mvwxf",
+      "id": "Field_08cl3fy",
       "key": "bestBefore",
       "validate": {
         "required": true
       }
     },
     {
-      "label": "Allegerns",
+      "label": "Allergens",
       "values": [
-        {
-          "label": "None",
-          "value": "None"
-        },
         {
           "label": "Celery",
           "value": "Celery"
@@ -234,49 +254,28 @@
       ],
       "type": "checklist",
       "layout": {
-        "row": "Row_135l1u4",
+        "row": "Row_0tpn3bm",
         "columns": null
       },
-      "id": "Field_0kfr4ms",
+      "id": "Field_0qvdox6",
       "key": "allergens",
       "validate": {
         "required": true
       }
     },
     {
-      "label": "This product is organic",
-      "type": "checkbox",
-      "layout": {
-        "row": "Row_1xqvyru",
-        "columns": null
-      },
-      "id": "Field_0pyge36",
-      "key": "organicClaimed",
-      "validate": {
-        "required": false
-      }
-    },
-    {
-      "label": "Organic certification number",
+      "label": "Organic certificate number",
       "type": "textfield",
       "layout": {
-        "row": "Row_0ejgiq5",
+        "row": "Row_036ot3e",
         "columns": null
       },
-      "id": "Field_1u6e09v",
+      "id": "Field_0xoaoru",
       "key": "certificateNumber",
       "conditional": {
-        "hide": "=organicClaimed!=True "
+        "hide": "=organicClaimed != true"
       }
     }
   ],
-  "type": "default",
-  "id": "fix-product-details",
-  "executionPlatform": "Camunda Cloud",
-  "executionPlatformVersion": "8.10.0",
-  "exporter": {
-    "name": "Camunda Modeler",
-    "version": "5.53.0"
-  },
-  "schemaVersion": 19
+  "type": "default"
 }
