@@ -1,0 +1,17 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": { "name": "Camunda Web Modeler", "version": "19abde7" },
+  "schemaVersion": 19,
+  "id": "Form_1rqymqb",
+  "components": [
+    { "label": "Product Name", "type": "textfield", "layout": { "row": "Row_0ozue23", "columns": null }, "id": "Field_0zont66", "key": "productName", "validate": { "required": true } },
+    { "label": "Description", "type": "textarea", "layout": { "row": "Row_008vong", "columns": null }, "id": "Field_1tlcqk8", "key": "description", "validate": { "required": true } },
+    { "label": "Price", "type": "number", "layout": { "row": "Row_1i67vtv", "columns": 6 }, "id": "Field_0vx054b", "key": "price", "validate": { "required": true } },
+    { "label": "Stock Quantity", "type": "number", "layout": { "row": "Row_1i67vtv", "columns": null }, "id": "Field_1xrj1x8", "key": "stockQuantity", "validate": { "required": true } },
+    { "label": "This product is organic", "type": "checkbox", "layout": { "row": "Row_1trfn8l", "columns": null }, "id": "Field_0za9ex3", "key": "organicClaimed" },
+    { "label": "Organic certificate number (e.g. ORG-123456)", "type": "textfield", "layout": { "row": "Row_1cert01", "columns": null }, "id": "Field_0cert01", "key": "certificateNumber", "conditional": { "hide": "=not(organicClaimed)" } },
+    { "label": "Allergens (write None if there are none)", "type": "textfield", "layout": { "row": "Row_0wm9gky", "columns": null }, "id": "Field_1p8dl3r", "key": "allergens", "validate": { "required": true } }
+  ],
+  "type": "default"
+}
