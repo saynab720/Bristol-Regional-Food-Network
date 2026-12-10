@@ -25,3 +25,18 @@ The worker will handle these job types:
 
 ```powershell
 python worker.py
+
+## Product Listing and Verification (UC1-01)
+
+UC1-01 has its own worker: `workerPLAV.py`.
+
+It handles validating the product details, the organic certificate check, publishing the listing and notifying the producer.
+
+```powershell
+pip install pyzeebe
+python workerPLAV.py
+```
+
+The Certification folder has the certification code and tests.
+
+Run both workers at the same time: `worker.py` for UC1-02 and `workerPLAV.py` for UC1-01.
