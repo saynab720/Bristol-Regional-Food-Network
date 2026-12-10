@@ -111,6 +111,17 @@ Screenshot each result in Operate (instance history showing the path taken).
 | 5 | Stop the worker, wait for the timer | Timer boundary, manual review |
 | 6 | Organic ticked, `ABC-1` | Rejected (bad format) |
 
+## Database (SQLite)
+
+The workers share one SQLite file. `schema.sql` defines three tables (`products`, `stock`, `certification_checks`) and `db.py` is the only code that touches them.
+
+- Create it: `python db.py` (also done automatically when the worker starts).
+- Location: `food_network.db` next to `db.py`, or set `FOOD_NETWORK_DB` to a path. The `.db` file is git-ignored; only `schema.sql` is committed.
+- The certification worker writes one row to `certification_checks` for every check, including outages (status `SERVICE_UNAVAILABLE`), and sets `products.organic_verified` on `VERIFIED` or `NOT_VERIFIED`. Only a masked certificate number is stored. This is the audit trail referred to in the LESP.
+- Other workers can use `db.set_stock(...)`, `db.set_status(...)` and `db.upsert_product(...)`.
+- Look at the data: `sqlite3 food_network.db "SELECT * FROM certification_checks;"`
+- Tests: `python -m unittest -v` (the database tests use a temporary file, never the real one).
+
 ## AI use declaration
 
-The worker and unit tests in this folder were drafted with generative AI assistance (Claude) and reviewed by the group. BPMN models, forms and i* diagrams are the group's own work. Add your own sentence here saying who ran and understood what.
+The worker and unit tests in this folder were drafted with generative AI assistance and reviewed by the group. BPMN models, forms and i* diagrams are the group's own work. Certification section created by Hibo Ahmed. 

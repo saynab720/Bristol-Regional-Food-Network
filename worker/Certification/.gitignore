@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local configuration: never commit these
+.env
+.env.*
+*.pem
+*.key
+
+# Local databases (commit schema.sql, not the data)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and editor files
+*.log
+.vscode/
+.idea/
+.DS_Store

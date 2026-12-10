@@ -55,7 +55,7 @@ Bristol Regional Food Network. Scope: the whole group's Use Case 1. UC1-01 cover
 
 - **BCS Code of Conduct:** public interest (do not mislead customers about organic or allergens), professional competence and integrity (test before release, be honest about limits), duty to relevant authority (comply with the legislation above), duty to the profession (credit sources and own work).
 - **Quality practice:** unit tests for the worker logic, process-level test cases with evidence, version control history, and documented variables and decisions in the repository.
-- **Use of generative AI:** the brief allows AI in code development if the usage is declared and understood. [Each member states their own use here.] For the certification part, AI was used to draft the worker, the simulated certification service and their tests (worker/certification/), and to suggest content and wording for this evaluation. It was also consulted for guidance on i* notation. All i* and BPMN models were drawn by hand by team members. AI output was reviewed, run and edited by the author, and each team member can explain how their own sections work.
+- **Use of generative AI:** All i* and BPMN models were drawn by hand by team members. AI output was reviewed, run and edited by the author, and each team member can explain how their own sections work. While we have used Ai to help us we reviewed and esnured that the work was carried by us as the group. 
 - **Security:** no credentials are stored in the repository. Cluster connection settings are read from environment variables, and `.env` files are excluded by `.gitignore`.
 
 ## 6. Tensions we had to resolve
