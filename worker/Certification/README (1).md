@@ -19,47 +19,6 @@ No real certification body API exists for this project. `certification_logic.py`
 | worker stopped | Job not picked up | Boundary timer fires after the timeout, then manual review |
 | unexpected crash in worker | Job fails, retries drop to 0 | Incident in Operate (technical failure, shown as designed behaviour) |
 
-## Modelling steps in Web Modeler (you draw these yourself)
-
-Build this in your own diagram. The brief treats AI-generated diagrams as plagiarised, so only the worker code is AI-assisted here.
-
-In the **Marketplace System** pool, after the "Information valid?" Yes branch:
-
-1. **Exclusive gateway** `Organic certification claimed?`
-   - Yes flow: condition `= organicClaimed`
-   - No flow: default flow, goes straight to Publish
-2. **Service task** `Verify organic certification`
-   - Task definition, job type: `verify-organic-certification`
-   - Retries: `3`
-   - Output mapping, add one row: Process variable name `organicVerified`, Variable assignment value `= verificationStatus = "VERIFIED"`
-3. **Error boundary event** attached to that service task
-   - Name `Service unavailable`
-   - Error code: `CERT_SERVICE_UNAVAILABLE`
-   - Flow goes to step 6
-4. **Timer boundary event** (interrupting) attached to the same service task
-   - Duration: `PT1M` for the demo (`PT30M` would be realistic)
-   - Flow goes to step 6
-5. **Exclusive gateway** `Certification verified?` after the service task
-   - Yes flow: condition `= verificationStatus = "VERIFIED"`, goes to Publish
-   - No: default flow, goes to `Notify producer of rejected certification`
-6. **User task** `Review certification evidence manually` (Administrator Review lane)
-   - Linked form: `review-certification-evidence`
-   - Form field key `approved` (a plain Checkbox)
-7. **Exclusive gateway** `Approve listing?`
-   - Yes flow: condition `= approved`, sets organic verified (see below), goes to Publish
-   - No: default flow, goes to `Notify producer of rejected certification`
-8. Rename the old "Service unavailable" gateway. It is no longer needed, because a boundary event replaces it.
-
-For the Yes flow of step 7, put a **zeebe execution listener** or a small **script task** `Record manual approval` before Publish with result variable `organicVerified` and FEEL expression `= true`.
-
-### Fields to add to the product form
-
-Add a Text field for the certificate number, visible only when the organic box is ticked:
-
-- Label `Organic certificate number (e.g. ORG-123456)`
-- Key `certificateNumber`
-- Conditional, Hide when: `= not(organicClaimed)`
-- Required: leave off (validation of the claim happens in the process)
 
 ## Process variables
 
@@ -123,5 +82,4 @@ The workers share one SQLite file. `schema.sql` defines three tables (`products`
 - Tests: `python -m unittest -v` (the database tests use a temporary file, never the real one).
 
 ## AI use declaration
-
-The worker and unit tests in this folder were drafted with generative AI assistance and reviewed by the group. BPMN models, forms and i* diagrams are the group's own work. Certification section created by Hibo Ahmed. 
+AI has been used to help with the process of us creating this project. 

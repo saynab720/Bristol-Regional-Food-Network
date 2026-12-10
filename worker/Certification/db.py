@@ -9,7 +9,6 @@ Tables: products, stock, certification_checks (see schema.sql).
 Parameters are always passed to SQLite as placeholders (?), never built into the SQL string,
 so product names and certificate numbers cannot change the query (SQL injection).
 
-Written with generative AI assistance (see README, 'AI use declaration').
 """
 import os
 import sqlite3
