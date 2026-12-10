@@ -1,16 +1,26 @@
 
 import asyncio
 import logging
+import os
 from datetime import date, datetime
 
-from pyzeebe import ZeebeWorker, create_insecure_channel
+from pyzeebe import ZeebeWorker, create_camunda_cloud_channel
 
 
-# --------------------------------------------------
-# Configuration
-# --------------------------------------------------
+# ==================================================
+# 1. CAMUNDA CLOUD CONFIGURATION
+# ==================================================
 
-CAMUNDA_ADDRESS = "localhost:26500"
+CAMUNDA_CLUSTER_ID = "848240b1-573c-4a07-bd52-723bea5b23b7"
+CAMUNDA_CLUSTER_REGION = "lhr-1"
+
+CAMUNDA_CLIENT_ID = os.getenv("CAMUNDA_CLIENT_ID")
+CAMUNDA_CLIENT_SECRET = os.getenv("CAMUNDA_CLIENT_SECRET")
+
+
+# ==================================================
+# 2. LOGGING CONFIGURATION
+# ==================================================
 
 logging.basicConfig(
     level=logging.INFO,
@@ -20,9 +30,9 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-# --------------------------------------------------
-# Helper functions
-# --------------------------------------------------
+# ==================================================
+# 3. HELPER FUNCTIONS
+# ==================================================
 
 def parse_date(value):
     """Convert date or date-time strings into date objects."""
@@ -53,7 +63,7 @@ def validate_product_data(
     availability_start_date,
     availability_end_date
 ):
-    """Validate product stock and availability information."""
+    """Validate product stock and seasonal availability information."""
 
     if not isinstance(product_id, str) or not product_id.strip():
         raise ValueError("Product ID is required")
@@ -78,24 +88,42 @@ def validate_product_data(
     return start_date, end_date
 
 
-# --------------------------------------------------
-# Main worker
-# --------------------------------------------------
+# ==================================================
+# 4. MAIN WORKER
+# ==================================================
 
 async def main():
 
-    logger.info(
-        "Connecting to Camunda 8 at %s",
-        CAMUNDA_ADDRESS
-    )
+    # Check Camunda credentials
 
-    channel = create_insecure_channel(
-        grpc_address=CAMUNDA_ADDRESS
+    if not CAMUNDA_CLIENT_ID:
+        raise ValueError(
+            "CAMUNDA_CLIENT_ID environment variable is missing"
+        )
+
+    if not CAMUNDA_CLIENT_SECRET:
+        raise ValueError(
+            "CAMUNDA_CLIENT_SECRET environment variable is missing"
+        )
+
+    logger.info("Connecting to Camunda Cloud...")
+    logger.info("Cluster ID: %s", CAMUNDA_CLUSTER_ID)
+    logger.info("Cluster region: %s", CAMUNDA_CLUSTER_REGION)
+
+    # Connect to Camunda Cloud
+
+    channel = create_camunda_cloud_channel(
+        client_id=CAMUNDA_CLIENT_ID,
+        client_secret=CAMUNDA_CLIENT_SECRET,
+        cluster_id=CAMUNDA_CLUSTER_ID,
+        region=CAMUNDA_CLUSTER_REGION
     )
 
     worker = ZeebeWorker(channel)
 
-    # 1. Validate product availability information
+    # --------------------------------------------------
+    # HANDLER 1: Validate product availability
+    # --------------------------------------------------
 
     @worker.task(task_type="validate-product-availability")
     async def validate_product_availability(
@@ -114,6 +142,11 @@ async def main():
             availabilityEndDate
         )
 
+        logger.info(
+            "Product %s passed validation",
+            productId
+        )
+
         return {
             "productId": productId,
             "stockQuantity": stockQuantity,
@@ -122,7 +155,9 @@ async def main():
             "validationSuccessful": True
         }
 
-    # 2. Check available stock quantity
+    # --------------------------------------------------
+    # HANDLER 2: Check stock quantity
+    # --------------------------------------------------
 
     @worker.task(task_type="check-stock-quantity")
     async def check_stock_quantity(
@@ -134,12 +169,21 @@ async def main():
             stockQuantity
         )
 
+        has_stock = stockQuantity > 0
+
+        logger.info(
+            "Stock available: %s",
+            has_stock
+        )
+
         return {
             "stockQuantity": stockQuantity,
-            "hasStock": stockQuantity > 0
+            "hasStock": has_stock
         }
 
-    # 3. Mark product as available
+    # --------------------------------------------------
+    # HANDLER 3: Mark product as available
+    # --------------------------------------------------
 
     @worker.task(task_type="mark-product-available")
     async def mark_product_available(
@@ -156,7 +200,9 @@ async def main():
             "isAvailable": True
         }
 
-    # 4. Mark product as out of stock
+    # --------------------------------------------------
+    # HANDLER 4: Mark product as out of stock
+    # --------------------------------------------------
 
     @worker.task(task_type="mark-product-out-of-stock")
     async def mark_product_out_of_stock(
@@ -173,7 +219,9 @@ async def main():
             "isAvailable": False
         }
 
-    # 5. Mark product as out of season
+    # --------------------------------------------------
+    # HANDLER 5: Mark product as out of season
+    # --------------------------------------------------
 
     @worker.task(task_type="mark-product-out-of-season")
     async def mark_product_out_of_season(
@@ -190,7 +238,9 @@ async def main():
             "isAvailable": False
         }
 
-    # 6. Notify producer of updated availability
+    # --------------------------------------------------
+    # HANDLER 6: Notify producer of availability
+    # --------------------------------------------------
 
     @worker.task(task_type="notify-producer-availability")
     async def notify_producer_availability(
@@ -203,7 +253,7 @@ async def main():
             f"{productStatus}"
         )
 
-        # Simulated notification for this project
+        # Simulated producer notification
 
         logger.info(
             "PRODUCER NOTIFICATION: %s",
@@ -215,8 +265,40 @@ async def main():
             "notificationMessage": message
         }
 
+    # --------------------------------------------------
+    # HANDLER 7: Publish producer availability update
+    # --------------------------------------------------
+
+    @worker.task(
+        task_type="publish-producer-availability-update"
+    )
+    async def publish_producer_availability_update():
+
+        logger.info(
+            "Publishing producer availability update"
+        )
+
+        # Simulated publishing operation
+
+        logger.info(
+            "Producer availability update published successfully"
+        )
+
+        return {
+            "notificationSent": True,
+            "availabilityUpdatePublished": True
+        }
+
+    # ==================================================
+    # 5. START WORKER
+    # ==================================================
+
     logger.info(
-        "Worker started. Waiting for Camunda jobs..."
+        "All seven service-task handlers registered successfully."
+    )
+
+    logger.info(
+        "Worker started. Waiting for Camunda Cloud jobs..."
     )
 
     try:
@@ -224,11 +306,12 @@ async def main():
 
     finally:
         await channel.close()
+        logger.info("Camunda Cloud connection closed")
 
 
-# --------------------------------------------------
-# Start application
-# --------------------------------------------------
+# ==================================================
+# 6. START APPLICATION
+# ==================================================
 
 if __name__ == "__main__":
 
