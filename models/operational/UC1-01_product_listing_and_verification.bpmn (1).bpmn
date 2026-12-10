@@ -160,11 +160,6 @@
   <bpmn:process id="Process_0ux289y" isExecutable="false">
     <bpmn:serviceTask id="Activity_1eixknd" name="Verify organic certification" />
   </bpmn:process>
-  <bpmn:message id="Message_0qqd4ak" name="ProductCorrectionRequested">
-    <bpmn:extensionElements>
-      <zeebe:subscription correlationKey="==productName" />
-    </bpmn:extensionElements>
-  </bpmn:message>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1l1tlog">
       <bpmndi:BPMNShape id="Participant_0ncz9c9_di" bpmnElement="Participant_0ncz9c9" isHorizontal="true">
